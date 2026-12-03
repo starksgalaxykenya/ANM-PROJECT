@@ -17,6 +17,44 @@
       <p class="when">Friday, 5 December 2026 &bull; Auditorium &bull; Doors 6:30 PM</p>
     </header>
 
+    <!-- REEL PICKER: choose reels, and their cards appear below -->
+    <section class="reels">
+      <h2>Pick your reels</h2>
+      <p class="reels-hint">Select the animated reels you want to watch and their cards will appear.</p>
+
+      <div class="reel-picker" id="reelPicker">
+        <button class="reel-option" type="button" data-reel="results-are-in" aria-pressed="false">
+          <img src="images/results-are-in.jpg" alt="">
+          <span class="reel-option-title">Results Are In</span>
+        </button>
+        <button class="reel-option" type="button" data-reel="press-record" aria-pressed="false">
+          <img src="images/press-record.jpg" alt="">
+          <span class="reel-option-title">Press Record</span>
+        </button>
+        <button class="reel-option" type="button" data-reel="yours-always" aria-pressed="false">
+          <img src="images/yours-always.jpg" alt="">
+          <span class="reel-option-title">Yours, Always &ndash; Dear Santa</span>
+        </button>
+      </div>
+
+      <div class="reel-status" id="reelStatus" aria-live="polite">No reels selected yet.</div>
+
+      <div class="reel-cards" id="reelCards">
+        <figure class="reel-card" data-reel="results-are-in" hidden>
+          <img src="images/results-are-in.jpg" alt="Midnight Reels card: Results Are In, an animated reel from United States International University - Africa">
+          <figcaption>Results Are In <button type="button" class="reel-remove" data-reel="results-are-in" aria-label="Remove Results Are In">&times;</button></figcaption>
+        </figure>
+        <figure class="reel-card" data-reel="press-record" hidden>
+          <img src="images/press-record.jpg" alt="Midnight Reels card: Press Record, an animated reel from United States International University - Africa">
+          <figcaption>Press Record <button type="button" class="reel-remove" data-reel="press-record" aria-label="Remove Press Record">&times;</button></figcaption>
+        </figure>
+        <figure class="reel-card" data-reel="yours-always" hidden>
+          <img src="images/yours-always.jpg" alt="Midnight Reels card: Yours, Always - Dear Santa, an animated reel from United States International University - Africa">
+          <figcaption>Yours, Always &ndash; Dear Santa <button type="button" class="reel-remove" data-reel="yours-always" aria-label="Remove Yours, Always">&times;</button></figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- INTERACTIVE CARDS: click to reveal hidden details -->
     <section class="cards">
       <h2>Tap a card for details</h2>

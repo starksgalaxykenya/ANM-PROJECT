@@ -6,6 +6,59 @@
 console.log("%c🎬 Midnight Reels script loaded", "color:#ffd166; font-weight:bold; font-size:14px;");
 
 
+// ---------- PART 0: Reel picker ----------
+// Selecting a reel shows its card; selecting it again (or the x) hides it.
+
+const REEL_TITLES = {
+  "results-are-in": "Results Are In",
+  "press-record": "Press Record",
+  "yours-always": "Yours, Always \u2013 Dear Santa"
+};
+
+const reelOptions = document.querySelectorAll(".reel-option");
+const reelCardEls = document.querySelectorAll(".reel-card");
+const reelStatus = document.getElementById("reelStatus");
+
+// Keeps the reel ids that are currently selected
+const selectedReels = new Set();
+
+function updateReels() {
+  reelOptions.forEach(function (btn) {
+    btn.setAttribute("aria-pressed", selectedReels.has(btn.dataset.reel) ? "true" : "false");
+  });
+
+  reelCardEls.forEach(function (card) {
+    // Always show in the same order; only visibility changes
+    card.hidden = !selectedReels.has(card.dataset.reel);
+  });
+
+  const count = selectedReels.size;
+  reelStatus.textContent = count === 0
+    ? "No reels selected yet."
+    : count + (count === 1 ? " reel" : " reels") + " selected:";
+  console.log("🎞️ Selected reels:", Array.from(selectedReels));
+}
+
+function toggleReel(id) {
+  if (selectedReels.has(id)) {
+    selectedReels.delete(id);
+  } else {
+    selectedReels.add(id);
+  }
+  updateReels();
+}
+
+reelOptions.forEach(function (btn) {
+  btn.addEventListener("click", function () { toggleReel(btn.dataset.reel); });
+});
+
+document.querySelectorAll(".reel-remove").forEach(function (btn) {
+  btn.addEventListener("click", function () { toggleReel(btn.dataset.reel); });
+});
+
+updateReels();
+
+
 // ---------- PART 1: Clickable info cards ----------
 // Each card hides its details until the visitor clicks it.
 
@@ -232,6 +285,12 @@ function handleSubmit(event) {
   // --- Append Student ID info only when Student was chosen ---
   if (ticketType === "Student") {
     response += "🎓 Student ID: " + studentId + "<br>";
+  }
+
+  // --- Append the reels the visitor picked (if any) ---
+  if (selectedReels.size > 0) {
+    const reelNames = Array.from(selectedReels).map(function (id) { return REEL_TITLES[id]; });
+    response += "🎞️ Reels to watch: " + reelNames.join(", ") + "<br>";
   }
 
   response += reminderText;

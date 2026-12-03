@@ -167,3 +167,87 @@ input:focus, select:focus { outline: none; border-color: #ffd166; }
 }
 .message.success { display: block; background: rgba(80, 200, 120, 0.2); border: 2px solid #50c878; }
 .message.error { display: block; background: rgba(255, 94, 126, 0.25); border: 2px solid #ff5e7e; }
+
+/* ---------- Reel picker + reel cards ---------- */
+.reels { margin-bottom: 32px; }
+.reels-hint { margin: -4px 0 14px; font-size: 0.95rem; opacity: 0.85; }
+
+.reel-picker { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.reel-option {
+  flex: 1 1 150px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font: inherit;
+  border: 2px solid rgba(255, 209, 102, 0.5);
+  border-radius: 12px;
+  padding: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s, border-color 0.2s;
+}
+.reel-option:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.16); }
+.reel-option:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
+.reel-option img {
+  width: 44px; height: 55px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex: none;
+}
+.reel-option-title { font-weight: bold; font-size: 0.95rem; line-height: 1.2; }
+.reel-option[aria-pressed="true"] {
+  border-color: #ffd166;
+  background: rgba(255, 209, 102, 0.22);
+}
+.reel-option[aria-pressed="true"] .reel-option-title::before { content: "\2713  "; color: #ffd166; }
+
+.reel-status { margin: 14px 0 6px; font-size: 0.9rem; color: #ffd166; font-weight: bold; }
+
+.reel-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.reel-card {
+  margin: 0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid #ffd166;
+  border-radius: 12px;
+  overflow: hidden;
+  animation: reelIn 0.35s ease-out;
+}
+.reel-card[hidden] { display: none; }
+.reel-card img { display: block; width: 100%; height: auto; }
+.reel-card figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+.reel-remove {
+  flex: none;
+  width: 28px; height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: #ffd166;
+  color: #1b1442;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.reel-remove:hover { background: #ff5e7e; color: #fff; }
+
+@keyframes reelIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel-card { animation: none; }
+  .reel-option { transition: none; }
+}
